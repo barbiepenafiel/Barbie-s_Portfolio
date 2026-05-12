@@ -1,11 +1,62 @@
 "use client";
 
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { fadeUp, stagger } from "@/lib/motion";
 import SectionHeading from "@/components/ui/section-heading";
 import { socialLinks } from "@/data/site";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+    "idle"
+  );
+  const [errorMessage, setErrorMessage] = useState("");
+  const isSubmitting = status === "loading";
+
+  const handleChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const payload = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        setStatus("error");
+        setErrorMessage(
+          payload?.error ?? "Something went wrong. Please try again."
+        );
+        return;
+      }
+
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+      setErrorMessage("Something went wrong. Please try again.");
+    }
+  };
+
   return (
     <section id="contact" className="scroll-mt-24 py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
@@ -60,6 +111,7 @@ export default function Contact() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
             className="rounded-3xl border border-white/70 bg-white/70 p-6 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.35)] backdrop-blur"
+            onSubmit={handleSubmit}
           >
             <motion.h3
               variants={fadeUp}
@@ -73,7 +125,13 @@ export default function Contact() {
                   Full name
                   <input
                     type="text"
+                    name="name"
                     placeholder="Your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    autoComplete="name"
+                    required
+                    disabled={isSubmitting}
                     className="rounded-2xl border border-slate-200/70 bg-white/90 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-yellow-300 focus:ring-2 focus:ring-yellow-200"
                   />
                 </label>
@@ -81,7 +139,13 @@ export default function Contact() {
                   Email
                   <input
                     type="email"
+                    name="email"
                     placeholder="you@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    required
+                    disabled={isSubmitting}
                     className="rounded-2xl border border-slate-200/70 bg-white/90 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-yellow-300 focus:ring-2 focus:ring-yellow-200"
                   />
                 </label>
@@ -90,16 +154,32 @@ export default function Contact() {
                 Project details
                 <textarea
                   rows={5}
+                  name="message"
                   placeholder="Tell me about your project..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
                   className="resize-none rounded-2xl border border-slate-200/70 bg-white/90 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-yellow-300 focus:ring-2 focus:ring-yellow-200"
                 />
               </label>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center rounded-full bg-yellow-400 px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-yellow-300"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center rounded-full bg-yellow-400 px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-70"
               >
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
+              {status === "success" && (
+                <p role="status" className="text-sm text-emerald-600">
+                  Thanks! Your message has been sent.
+                </p>
+              )}
+              {status === "error" && (
+                <p role="status" className="text-sm text-rose-600">
+                  {errorMessage}
+                </p>
+              )}
             </motion.div>
           </motion.form>
         </div>

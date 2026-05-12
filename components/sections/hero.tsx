@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { fadeUp, stagger } from "@/lib/motion";
 import { profile } from "@/data/site";
 
@@ -64,6 +64,15 @@ export default function Hero() {
                 Contact Me
                 <Mail className="h-4 w-4" />
               </Link>
+              <a
+                href="https://drive.google.com/file/d/1HPv9U4uCF_VUv2bOnrfub1DTJVuEKz1Z/view?usp=drive_link"
+                target="_blank"
+                rel="noreferrer"
+                className={secondaryButton}
+              >
+                Resume
+                <FileText className="h-4 w-4" />
+              </a>
             </motion.div>
             <motion.div
               variants={fadeUp}
