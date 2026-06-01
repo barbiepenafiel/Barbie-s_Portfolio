@@ -8,6 +8,8 @@ import { fadeUp, stagger } from "@/lib/motion";
 import { projects } from "@/data/site";
 
 export default function Projects() {
+  const displayedProjects = projects.slice(0, 6);
+
   return (
     <section
       id="projects"
@@ -26,7 +28,7 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.2 }}
           className="mt-10 grid gap-6 lg:grid-cols-2"
         >
-          {projects.map((project) => (
+          {displayedProjects.map((project) => (
             <motion.div
               key={project.title}
               variants={fadeUp}
@@ -49,7 +51,7 @@ export default function Projects() {
                     <h3 className="text-lg font-semibold text-slate-900">
                       {project.title}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p className="mt-1 line-clamp-2 text-sm text-slate-600">
                       {project.description}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -79,15 +81,17 @@ export default function Projects() {
             </motion.div>
           ))}
         </motion.div>
-        <div className="mt-10 flex justify-center">
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-yellow-200/80 bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-yellow-300 hover:bg-yellow-100"
-          >
-            More Projects
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
+        {projects.length > 6 && (
+          <div className="mt-10 flex justify-center">
+            <a
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-full border border-yellow-200/80 bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-yellow-300 hover:bg-yellow-100"
+            >
+              View More Projects
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
