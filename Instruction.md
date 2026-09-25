@@ -91,9 +91,6 @@ Create a stylish project showcase grid.
 Projects:
 
 Campedals App
-FixFinder App
-ShellSafe System
-Smart Solar Charging Station
 Brochure Designs
 Promotional Posters
 
