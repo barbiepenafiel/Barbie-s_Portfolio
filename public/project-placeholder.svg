@@ -1,0 +1,9 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" rx="48" fill="#FFF7D6" />
+  <rect x="40" y="40" width="720" height="420" rx="32" fill="#FFF1B6" />
+  <rect x="80" y="90" width="260" height="28" rx="14" fill="#FACC15" />
+  <rect x="80" y="140" width="420" height="18" rx="9" fill="#FDE68A" />
+  <rect x="80" y="175" width="360" height="18" rx="9" fill="#FDE68A" />
+  <rect x="80" y="470" width="200" height="20" rx="10" fill="#FACC15" />
+  <text x="50%" y="560" text-anchor="middle" fill="#7C6510" font-size="22" font-family="Arial, sans-serif">Project Preview</text>
+</svg>
